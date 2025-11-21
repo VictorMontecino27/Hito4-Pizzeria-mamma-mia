@@ -24,3 +24,7 @@
 .card-footer {
   padding: 0.5rem 1rem; 
 }
+
+html, body, #root {
+  height: 100%;
+}

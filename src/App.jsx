@@ -1,20 +1,19 @@
-import React, { useState } from 'react'; // Importa useState
+import React, { useState } from 'react'; 
+import { Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import Register from './components/Register';
 import Login from './components/Login';
 import Cart from './components/Cart';
+import Pizza from './components/Pizza'; 
 
-// 1. Traemos el estado inicial del carrito AQUÍ
 import { carritoInicial } from './pizzas.js'; 
 
 function App() {
   
-  // 2. El estado del carrito VIVE AQUÍ
   const [carrito, setCarrito] = useState(carritoInicial);
 
-  // 3. Todas las funciones VIVEN AQUÍ
   const aumentarCantidad = (id) => {
     const nuevoCarrito = carrito.map((item) =>
       item.id === id ? { ...item, cantidad: item.cantidad + 1 } : item
@@ -33,38 +32,48 @@ function App() {
     setCarrito(nuevoCarrito);
   };
 
-  // 4. La función de calcular total VIVE AQUÍ
   const calcularTotal = () => {
     return carrito.reduce((total, item) => total + item.price * item.cantidad, 0);
   };
 
   const formatearPrecio = (valor) => valor.toLocaleString('es-CL');
 
-  // 5. Calculamos el total
   const totalCalculado = calcularTotal();
 
   return (
-    <div className="d-flex flex-column min-vh-100">
+    // MODIFICACIÓN 1: Añadir d-flex flex-column min-vh-100 al div principal
+    <div className="d-flex flex-column min-vh-100"> 
       
-      {/* 6. Pasamos el total y el formateador al Navbar */}
       <Navbar 
         total={totalCalculado} 
         formatearPrecio={formatearPrecio} 
       />
 
+      {/* MODIFICACIÓN 2: Añadir flex-grow-1 a la etiqueta <main> */}
       <main className="flex-grow-1">
-        {/* <Home /> */}
-        {/* <Register /> */}
-        {/* <Login /> */}
         
-        {/* 7. Pasamos TODO (estado y funciones) al Carrito */}
-        <Cart 
-          carrito={carrito}
-          aumentarCantidad={aumentarCantidad}
-          disminuirCantidad={disminuirCantidad}
-          total={totalCalculado}
-          formatearPrecio={formatearPrecio}
-        />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pizza/:id" element={<Pizza />} />
+          
+          <Route 
+            path="/carrito" 
+            element={
+              <Cart 
+                carrito={carrito}
+                aumentarCantidad={aumentarCantidad}
+                disminuirCantidad={disminuirCantidad}
+                total={totalCalculado}
+                formatearPrecio={formatearPrecio}
+              />
+            } 
+          />
+          
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Register />} />
+          <Route path="*" element={<h1 className="text-center mt-5">404 - Página no encontrada</h1>} />
+
+        </Routes>
       </main>
 
       <Footer />
