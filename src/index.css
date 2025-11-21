@@ -1,4 +1,4 @@
-/* Código COMPLETO y MODIFICADO de src/index.css */
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -23,18 +23,14 @@ a:hover {
   color: #535bf2;
 }
 
-/* MODIFICACIÓN CLAVE: Aseguramos la altura completa y eliminamos el Flexbox conflictivo de Vite */
 html, #root {
   height: 100%;
-  margin: 0; /* Aseguramos que no haya margin */
-  padding: 0; /* Aseguramos que no haya padding */
+  margin: 0; 
+  padding: 0; 
 }
 
 body {
   margin: 0;
-  /* ELIMINAR O COMENTAR: display: flex; place-items: center; */
   min-width: 300px;
   min-height: 100vh;
 }
-
-/* ... el resto de tu index.css ... */

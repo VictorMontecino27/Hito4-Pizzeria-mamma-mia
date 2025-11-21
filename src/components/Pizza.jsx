@@ -6,18 +6,18 @@ const Pizza = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
-  // ID FIJO requerido para el Hito 4
+
   const PIZZA_ID_FIJA = "P001"; 
   const API_URL = `http://localhost:5000/api/pizzas/${PIZZA_ID_FIJA}`;
 
-  // Hook useEffect para consumir la API
+
   useEffect(() => {
-    // Función asíncrona para la petición fetch
+
     const fetchPizza = async () => {
       try {
         const response = await fetch(API_URL);
         
-        // Manejo de errores HTTP
+
         if (!response.ok) {
           throw new Error(`Error HTTP: ${response.status}`);
         }
@@ -27,7 +27,7 @@ const Pizza = () => {
         setError(null);
       } catch (err) {
         console.error("Error al obtener la pizza:", err);
-        // Dejamos el mensaje de error en español y útil
+
         setError("Error al cargar los detalles de la pizza. Asegúrate de que el backend esté levantado en el puerto 5000.");
       } finally {
         setLoading(false);
@@ -35,7 +35,7 @@ const Pizza = () => {
     };
 
     fetchPizza();
-  }, [API_URL]); // <--- CORRECCIÓN: API_URL añadido a las dependencias
+  }, [API_URL]); 
 
   const formatearPrecio = (valor) => valor.toLocaleString('es-CL');
 
@@ -43,7 +43,6 @@ const Pizza = () => {
   if (error) return <div className="container mt-5"><p className="text-danger">{error}</p></div>;
   if (!pizza) return <div className="container mt-5"><p>Pizza no encontrada.</p></div>;
 
-  // Mostrar la información de la pizza
   return (
     <div className="container mt-5">
       <div className="row">
